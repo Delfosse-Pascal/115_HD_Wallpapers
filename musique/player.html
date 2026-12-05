@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecteur Musique — 115 HD Wallpapers</title>
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" onerror="this.remove()"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer onerror="this.remove()"></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+<style>
+:root{--bg:#0a0a0a;--fg:#fff;--red:#e63946;--blue:#1d4ed8;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#000,#1d4ed8 60%,#e63946);color:var(--fg);font-family:"Brush Script MT",cursive;min-height:100vh;}
+header{padding:14px;text-align:center;border-bottom:3px dashed #fff;background:rgba(0,0,0,.5);}
+header h1{margin:0;font-size:1.6rem;letter-spacing:2px;}
+.list{padding:14px;display:flex;flex-direction:column;gap:10px;}
+.track{background:rgba(255,255,255,.1);border:2px solid #fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px;}
+.track h2{margin:0;font-size:1rem;color:#fff;}
+.track .meta{font-size:.85rem;opacity:.85;}
+audio{width:100%;}
+.btn-now{align-self:flex-start;background:var(--red);color:#fff;border:0;padding:6px 12px;border-radius:14px;font-family:inherit;cursor:pointer;}
+.btn-now:hover{background:var(--blue);}
+.np{padding:10px;text-align:center;background:rgba(0,0,0,.6);font-weight:bold;border-bottom:2px solid #fff;}
+footer{padding:10px;text-align:center;font-size:.85rem;background:rgba(0,0,0,.5);}
+</style>
+</head>
+<body>
+<header><h1>♫ Lecteur Musique</h1></div>
+<div class="np" id="np">Aucune piste sélectionnée — clic « Jouer ici » pour lancer</div>
+<div class="list" id="list"></div>
+<footer>Fenêtre dédiée — l'audio persiste pendant que vous naviguez sur le site.</footer>
+<script>
+const TRACKS=[
+  {file:"Musique (1).mp3",size:757387},
+  {file:"Musique (2).mp3",size:8839903},
+  {file:"Musique (3).mp3",size:8071903},
+  {file:"Musique (4).mp3",size:4505395},
+  {file:"Musique (5).mp3",size:11284941},
+  {file:"Musique (6).mp3",size:2293489},
+  {file:"Musique (7).mp3",size:15317458}
+];
+function fmtSize(b){if(b>=1048576)return (b/1048576).toFixed(2)+" Mo";if(b>=1024)return (b/1024).toFixed(1)+" Ko";return b+" o";}
+function fmtTime(s){if(!isFinite(s))return "—";const m=Math.floor(s/60),r=Math.floor(s%60);return m+":"+(r<10?"0":"")+r;}
+const list=document.getElementById('list');
+const np=document.getElementById('np');
+let players=[];
+TRACKS.forEach((t,i)=>{
+  const div=document.createElement('div');div.className='track';
+  div.innerHTML='<h2>'+t.file+'</h2><div class="meta">Taille : '+fmtSize(t.size)+' • Durée : <span class="dur">…</span></div><audio controls preload="metadata" src="'+encodeURI(t.file)+'"></audio><button class="btn-now" type="button">▶ Jouer ici (continue après navigation)</button>';
+  list.appendChild(div);
+  const a=div.querySelector('audio');
+  const durSpan=div.querySelector('.dur');
+  a.addEventListener('loadedmetadata',()=>{durSpan.textContent=fmtTime(a.duration);});
+  a.addEventListener('play',()=>{
+    players.forEach(p=>{if(p!==a)p.pause();});
+    np.textContent='En lecture : '+t.file;
+  });
+  div.querySelector('.btn-now').addEventListener('click',()=>{a.play().catch(()=>{});});
+  players.push(a);
+});
+</script>
+</body>
+</html>
